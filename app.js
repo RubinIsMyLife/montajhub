@@ -15,6 +15,14 @@ const els = {
   configWarning: document.getElementById("config-warning"),
   contributeModal: document.getElementById("contribute-modal"),
   contributeClose: document.getElementById("contribute-close"),
+  openGoogleBtn: document.getElementById("open-google-search"),
+  googleModal: document.getElementById("google-modal"),
+  googleClose: document.getElementById("google-close"),
+  googleForm: document.getElementById("google-search-form"),
+  googleInput: document.getElementById("google-search-input"),
+  googleBtn: document.getElementById("google-search-btn"),
+  googleStatus: document.getElementById("google-status"),
+  googleResults: document.getElementById("google-results"),
 };
 
 document.addEventListener("click", (e) => {
@@ -28,6 +36,7 @@ els.contributeModal.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !els.contributeModal.hidden) closeContributeModal();
+  if (e.key === "Escape" && !els.googleModal.hidden) closeGoogleModal();
 });
 
 function openContributeModal() {
@@ -35,6 +44,72 @@ function openContributeModal() {
 }
 function closeContributeModal() {
   els.contributeModal.hidden = true;
+}
+
+els.openGoogleBtn.addEventListener("click", () => {
+  els.googleModal.hidden = false;
+  els.googleInput.value = els.input.value.trim();
+  els.googleInput.focus();
+});
+els.googleClose.addEventListener("click", closeGoogleModal);
+els.googleModal.addEventListener("click", (e) => {
+  if (e.target === els.googleModal) closeGoogleModal();
+});
+function closeGoogleModal() {
+  els.googleModal.hidden = true;
+}
+
+els.googleForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const query = els.googleInput.value.trim();
+  if (!query) return;
+
+  if (!CFG.GOOGLE_API_KEY || !CFG.GOOGLE_CX) {
+    els.googleStatus.hidden = false;
+    els.googleStatus.textContent =
+      "Google-поиск не настроен: впишите GOOGLE_API_KEY и GOOGLE_CX в config.js (см. README).";
+    els.googleResults.innerHTML = "";
+    return;
+  }
+
+  els.googleBtn.disabled = true;
+  els.googleStatus.hidden = false;
+  els.googleStatus.textContent = "Ищу в Google...";
+  els.googleResults.innerHTML = "";
+
+  try {
+    const items = await searchGoogle(query);
+    els.googleBtn.disabled = false;
+    if (items.length === 0) {
+      els.googleStatus.textContent = "Google ничего не нашёл по этому запросу.";
+      return;
+    }
+    els.googleStatus.hidden = true;
+    els.googleResults.innerHTML = items.map(renderGoogleResult).join("");
+  } catch (err) {
+    console.error("Google search", err);
+    els.googleBtn.disabled = false;
+    els.googleStatus.textContent = "Не удалось получить результаты Google. Попробуйте позже.";
+  }
+});
+
+async function searchGoogle(query) {
+  const res = await fetch(
+    `https://www.googleapis.com/customsearch/v1?key=${CFG.GOOGLE_API_KEY}&cx=${CFG.GOOGLE_CX}&q=${encodeURIComponent(query)}`
+  );
+  if (!res.ok) throw new Error(`Google CSE ${res.status}`);
+  const data = await res.json();
+  return data.items || [];
+}
+
+function renderGoogleResult(item) {
+  return `
+    <div class="google-result">
+      <a class="google-result-title" href="${item.link}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
+      <span class="google-result-url">${escapeHtml(item.displayLink || item.link)}</span>
+      <p class="google-result-snippet">${escapeHtml(item.snippet || "")}</p>
+    </div>
+  `;
 }
 
 els.tabs.forEach((tab) => {

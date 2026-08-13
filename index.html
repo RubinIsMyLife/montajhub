@@ -35,6 +35,10 @@
       >
       <button type="submit" id="search-btn">Найти</button>
     </form>
+
+    <button type="button" class="google-fallback-link" id="open-google-search">
+      Не нашёл? 🔎 Поискать в Google
+    </button>
   </section>
 
   <section id="status" class="status" hidden></section>
@@ -66,6 +70,28 @@
     <a class="telegram-link" href="https://t.me/montajhub" target="_blank" rel="noopener noreferrer">
       📤 Отправить в Telegram — @montajhub
     </a>
+  </div>
+</div>
+
+<div id="google-modal" class="modal-overlay" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="google-title">
+    <button type="button" class="modal-close" id="google-close" aria-label="Закрыть">&times;</button>
+    <h3 id="google-title">Поиск в Google</h3>
+    <p>Ищет по всему интернету — на случай, если нужного материала нет в наших источниках.</p>
+
+    <form id="google-search-form" class="search-form">
+      <input
+        type="text"
+        id="google-search-input"
+        placeholder="Например: бесплатные LUT для DaVinci Resolve"
+        autocomplete="off"
+        required
+      >
+      <button type="submit" id="google-search-btn">Найти</button>
+    </form>
+
+    <div id="google-status" class="status" hidden></div>
+    <div id="google-results" class="google-results"></div>
   </div>
 </div>
 

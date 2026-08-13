@@ -13,3 +13,7 @@ services:
         sync: false
       - key: JAMENDO_CLIENT_ID
         sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GOOGLE_CX
+        sync: false

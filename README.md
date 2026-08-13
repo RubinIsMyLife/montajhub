@@ -10,6 +10,10 @@
 - Музыка — [Jamendo](https://devportal.jamendo.com/)
 - Звуковые эффекты — [Freesound](https://freesound.org/apiv2/apply/)
 
+Плюс кнопка «Не нашёл? 🔎 Поискать в Google» — открывает окно с обычным
+веб-поиском (через Google Custom Search API) на случай, если нужного
+материала нет ни в одном из источников выше.
+
 ## Настройка
 
 1. Скопируйте `config.example.js` в `config.js` (уже создан, просто впишите ключи).
@@ -18,6 +22,11 @@
    - Pixabay: https://pixabay.com/api/docs/ (нужен аккаунт на pixabay.com)
    - Freesound: https://freesound.org/apiv2/apply/
    - Jamendo: https://devportal.jamendo.com/ → "Create an application", нужен `client_id`
+   - Google (для кнопки «Не нашёл?»), бесплатно 100 запросов/день:
+     - `GOOGLE_API_KEY`: https://console.cloud.google.com/apis/credentials — создать проект,
+       Create Credentials → API key, включить "Custom Search API" в библиотеке API
+     - `GOOGLE_CX`: https://programmablesearchengine.google.com/ → Add → в "Sites to search"
+       поставить `*` и включить "Search the entire web"
 3. Вставьте ключи в `config.js`.
 4. Откройте `index.html` в браузере (или запустите любой статический сервер,
    например `npx serve .`).
@@ -46,7 +55,8 @@
    выберите этот репозиторий — Render подхватит `render.yaml` автоматически.
 3. При первом деплое Render спросит значения переменных окружения
    (`PEXELS_API_KEY`, `PIXABAY_API_KEY`, `FREESOUND_API_KEY`,
-   `JAMENDO_CLIENT_ID`) — впишите свои ключи там же в дашборде.
+   `JAMENDO_CLIENT_ID`, `GOOGLE_API_KEY`, `GOOGLE_CX`) — впишите свои ключи
+   там же в дашборде.
 4. Если вместо этого хотите заменить старый сервис `hisobotlar-backend`:
    зайдите в его настройки на Render → **Delete Web Service**, затем создайте
    новый Blueprint, как в шаге 2.

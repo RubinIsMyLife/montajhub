@@ -343,3 +343,61 @@ body {
   transition: filter 0.15s ease;
 }
 .telegram-link:hover { filter: brightness(1.1); }
+
+.google-fallback-link {
+  display: inline-block;
+  margin-top: 14px;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 0;
+}
+.google-fallback-link:hover { color: var(--accent); }
+
+.modal-wide {
+  max-width: 640px;
+}
+
+#google-results {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.google-result {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.google-result:last-child { border-bottom: none; }
+
+.google-result-title {
+  color: #8ab4f8;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 4px;
+}
+.google-result-title:hover { text-decoration: underline; }
+
+.google-result-url {
+  color: var(--success);
+  font-size: 12px;
+  display: block;
+  margin-bottom: 6px;
+  word-break: break-all;
+}
+
+.google-result-snippet {
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}

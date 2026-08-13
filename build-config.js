@@ -8,6 +8,8 @@ const config = {
   PIXABAY_API_KEY: process.env.PIXABAY_API_KEY || "",
   FREESOUND_API_KEY: process.env.FREESOUND_API_KEY || "",
   JAMENDO_CLIENT_ID: process.env.JAMENDO_CLIENT_ID || "",
+  GOOGLE_API_KEY: process.env.GOOGLE_API_KEY || "",
+  GOOGLE_CX: process.env.GOOGLE_CX || "",
 };
 
 const content = `window.CONFIG = ${JSON.stringify(config, null, 2)};\n`;
