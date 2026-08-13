@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MontajHub — поиск материалов для видеомонтажа</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">Montaj<span>Hub</span></div>
+    <p class="tagline">Футажи, музыка, звуки и фото — из легальных бесплатных источников</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="search-panel">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-category="video" role="tab" aria-selected="true">🎬 Видео</button>
+      <button class="tab" data-category="photo" role="tab" aria-selected="false">🖼️ Фото</button>
+      <button class="tab" data-category="music" role="tab" aria-selected="false">🎵 Музыка</button>
+      <button class="tab" data-category="sfx" role="tab" aria-selected="false">🔊 Звуки</button>
+    </div>
+
+    <form id="search-form" class="search-form">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Например: дождь, город ночью, эпичный трейлер..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit" id="search-btn">Найти</button>
+    </form>
+  </section>
+
+  <section id="status" class="status" hidden></section>
+
+  <section id="results" class="results-grid" aria-live="polite"></section>
+
+  <div id="empty-state" class="empty-state">
+    <p>Введите запрос и нажмите «Найти» — мы поищем сразу в нескольких источниках.</p>
+  </div>
+
+</main>
+
+<div id="config-warning" class="config-warning" hidden>
+  <div class="config-warning-inner">
+    <strong>Не настроены API-ключи.</strong>
+    <p>Откройте <code>config.js</code> в корне сайта и впишите свои бесплатные ключи для выбранного источника. Инструкция — в <code>config.example.js</code> и в README.</p>
+  </div>
+</div>
+
+<div id="contribute-modal" class="modal-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contribute-title">
+    <button type="button" class="modal-close" id="contribute-close" aria-label="Закрыть">&times;</button>
+    <h3 id="contribute-title">Ничего подходящего не нашлось?</h3>
+    <p>
+      Если у вас есть свой пак футажей, музыки, звуков или других материалов —
+      поделитесь им с сообществом. Просто отправьте файл или ссылку на скачивание
+      в наш Telegram-чат, и мы добавим материал в подборку.
+    </p>
+    <a class="telegram-link" href="https://t.me/montajhub" target="_blank" rel="noopener noreferrer">
+      📤 Отправить в Telegram — @montajhub
+    </a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Результаты подгружаются напрямую из официальных API источников. Все файлы распространяются на условиях лицензий соответствующих площадок (Pexels, Pixabay, Freesound, Jamendo) — проверяйте условия использования перед публикацией.</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

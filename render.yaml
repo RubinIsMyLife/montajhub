@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: montajhub
+    env: static
+    buildCommand: node build-config.js
+    staticPublishPath: .
+    envVars:
+      - key: PEXELS_API_KEY
+        sync: false
+      - key: PIXABAY_API_KEY
+        sync: false
+      - key: FREESOUND_API_KEY
+        sync: false
+      - key: JAMENDO_CLIENT_ID
+        sync: false
